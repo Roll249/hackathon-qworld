@@ -56,18 +56,18 @@ def fast_k_function(lats, lons, radii_km, max_n=500, seed=42):
     K = np.zeros(len(radii_km))
     all_dists = np.zeros((n, n))
     for j in range(n):
-        all_dists[j] = np.linalg.norm(tree_coords - tree_coords[j], axis=1) * 111.0
+        all_dists[j] = np.linalg.norm(tree_coords - tree_coords[j], axis=1)
 
     for i, r_km in enumerate(radii_km):
         counts = np.sum(all_dists <= r_km, axis=1)
-        K[i] = (counts.sum() / n) / lamb
+        K[i] = (area / (n * n)) * counts.sum()
 
     return K
 
 
 def fast_l_function(K, r_km):
-    """L(r) = sqrt(K(r)/pi) - r. L>0 clustering, L<0 regularity."""
-    return np.sqrt(np.maximum(K, 0) / np.pi) - r_km
+    """L(r) = sqrt(K(r)/π) - r. L>0 clustering, L<0 regularity."""
+    return np.sqrt(np.maximum(K, 1e-10) / np.pi) - r_km
 
 
 def fast_pair_correlation(lats, lons, r_max_km=5.0, n_bins=20, max_n=500, seed=42):
