@@ -96,6 +96,19 @@ python src/augmentation/quantum_augment.py --config configs/config.yaml
 - Spatial: Admin1 level (~233 provinces)
 - Total cases: ~20.7 million
 
-## Key Results
+**Key Results (32×32 grid, 5 models, 6.2 min total)**
 
-See `docs/SYNTHESIS.md` for complete results and analysis.
+| Method | Val RMSE | Val R² | Val Pearson r |
+|--------|----------|---------|---------------|
+| Hawkes Process | 2,065 | — | — |
+| CNN-LSTM (No Aug) | 2.48 | 0.855 | 0.935 |
+| **CNN-LSTM + Quantum** | **2.46** | **0.858** | **0.967** |
+| CNN-LSTM + SOP | 4.32 | 0.560 | 0.937 |
+| NEST (No Aug) | 2.60 | 0.841 | 0.929 |
+| NEST + SOP | 6.64 | −0.037 | 0.887 |
+
+- **Best: CNN-LSTM + Quantum** — R² = 0.858, Pearson r = 0.967
+- **Runtime: 6.2 minutes** on AMD Ryzen 7 7840HS (8 cores), CPU-only
+- **Spatial clustering confirmed:** Indonesia (L=+169), Malaysia (L=+131), Vietnam (L=+72)
+
+Full results in `docs/SYNTHESIS.md`.
